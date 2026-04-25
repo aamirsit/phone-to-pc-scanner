@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Local Scan Bridge</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="desktop-page">
+    <main class="shell">
+      <section class="hero card">
+        <p class="eyebrow">Local QR / Barcode to PC</p>
+        <h1>Scan from your phone and send directly to the active PC textbox.</h1>
+        <p class="lede">
+          Keep this server running on the laptop or PC. Open the mobile page on
+          your phone while both devices are on the same Wi-Fi or local network.
+        </p>
+        <div class="link-grid">
+          <div class="link-card">
+            <span class="label">PC page</span>
+            <a id="desktopUrl" href="/">Loading...</a>
+          </div>
+          <div class="link-card accent">
+            <span class="label">Phone scan page</span>
+            <a id="mobileUrl" href="/mobile">Loading...</a>
+          </div>
+          <div class="link-card" id="secureLinkCard" hidden>
+            <span class="label">Secure phone scan page</span>
+            <a id="secureMobileUrl" href="/mobile">Loading...</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="card controls">
+          <div class="card-header">
+            <h2>Typing controls</h2>
+            <span class="pill" id="bridgeStatus">Waiting</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="autoType" checked />
+            <span>Auto type into the currently focused PC window</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="autoEnter" checked />
+            <span>Press Enter after typing</span>
+          </label>
+          <p class="hint">
+            Before scanning, click the target textbox in your Windows app or
+            browser. The app pastes the scanned text and can then submit with
+            Enter.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Quick test box</h2>
+            <span class="pill subtle">Optional</span>
+          </div>
+          <input
+            id="testInput"
+            class="test-input"
+            type="text"
+            placeholder="Click here and try a scan"
+          />
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="card">
+          <div class="card-header">
+            <h2>Last scan</h2>
+            <span class="pill subtle" id="scanCount">0 total</span>
+          </div>
+          <pre id="lastScan" class="scan-output">No scans yet.</pre>
+          <p class="hint" id="lastMeta">Waiting for your first scan.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Recent history</h2>
+            <span class="pill subtle">Live</span>
+          </div>
+          <ul id="historyList" class="history-list"></ul>
+        </div>
+      </section>
+    </main>
+
+    <script src="/desktop.js"></script>
+  </body>
+  </html>

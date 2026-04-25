@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Scanner</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="mobile-page">
+    <main class="mobile-shell">
+      <header class="mobile-top">
+        <div>
+          <p class="eyebrow">Scanner</p>
+          <h1>Scan and send</h1>
+        </div>
+        <button id="startButton" class="primary-btn">Start camera</button>
+      </header>
+
+      <section class="mobile-card">
+        <div class="card-header">
+          <h2>Send mode</h2>
+          <span class="pill subtle" id="modeBadge">Auto send</span>
+        </div>
+        <div class="mode-switch" id="modeSwitch">
+          <button type="button" class="mode-btn active" data-mode="auto">Auto send</button>
+          <button type="button" class="mode-btn" data-mode="manual">Manual send</button>
+        </div>
+        <p class="hint">
+          Auto send keeps the current quick flow. Manual send shows a popup after scanning and waits for you to press
+          Send.
+        </p>
+      </section>
+
+      <section class="mobile-card camera-card">
+        <div class="camera-wrap">
+          <video id="camera" playsinline muted></video>
+          <canvas id="captureCanvas" class="hidden"></canvas>
+          <div id="frame" class="scan-frame">
+            <div id="selectionLayer" class="selection-layer"></div>
+            <span class="corner tl" data-handle="tl"></span>
+            <span class="corner tr" data-handle="tr"></span>
+            <span class="corner bl" data-handle="bl"></span>
+            <span class="corner br" data-handle="br"></span>
+          </div>
+        </div>
+        <div class="mobile-actions">
+          <button id="flipButton" class="ghost-btn" disabled>Flip camera</button>
+          <button id="sendLastButton" class="ghost-btn" disabled>Send last again</button>
+        </div>
+      </section>
+
+      <section class="mobile-card">
+        <div class="status-row">
+          <span class="pill accent" id="cameraState">Idle</span>
+          <span class="pill subtle" id="detectorState">Checking support</span>
+        </div>
+        <div id="warningBox" class="warning-box hidden"></div>
+        <p class="hint">
+          Drag the frame corners to resize the active scan area. Only codes
+          inside the frame are processed.
+        </p>
+        <pre id="scanPreview" class="scan-output compact">No code detected yet.</pre>
+      </section>
+    </main>
+
+    <div id="manualModal" class="manual-modal hidden" aria-hidden="true">
+      <div class="manual-modal-backdrop"></div>
+      <section class="manual-panel" role="dialog" aria-modal="true" aria-labelledby="manualTitle">
+        <div class="card-header">
+          <h2 id="manualTitle">Scanned codes</h2>
+          <button type="button" id="manualClose" class="ghost-btn compact-btn">Close</button>
+        </div>
+        <p class="hint" id="manualHint">Choose which code to send.</p>
+        <div id="manualResults" class="manual-results"></div>
+      </section>
+    </div>
+
+    <script src="/mobile.js"></script>
+  </body>
+  </html>
